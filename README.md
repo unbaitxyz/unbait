@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://www.unbait.xyz"><img src="guide/images/banner.png" alt="Unbait. Answers that show how sure they are." width="100%"></a>
+  <a href="https://unbait.xyz"><img src="guide/images/banner.png" alt="Unbait. Answers that show how sure they are." width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://www.unbait.xyz">Website</a> ·
-  <a href="https://www.unbait.xyz/playground">Playground</a> ·
-  <a href="https://www.unbait.xyz/scam-check">Scam Check</a> ·
-  <a href="https://www.unbait.xyz/docs">Docs</a> ·
+  <a href="https://unbait.xyz">Website</a> ·
+  <a href="https://unbait.xyz/playground">Playground</a> ·
+  <a href="https://unbait.xyz/scam-check">Scam Check</a> ·
+  <a href="https://unbait.xyz/docs">Docs</a> ·
   <a href="https://x.com/unbaithq">X</a>
 </p>
 
@@ -187,7 +187,7 @@ const fields = [
 
 The words can be in any language that separates words with spaces. The built-in negation words are English.
 
-Limits in the API: 12 fields, 8 options per field, and names made of `a-z`, `0-9` and `_`. The [playground](https://www.unbait.xyz/playground) has an editor, so you can work out the words there before you write any code.
+Limits in the API: 12 fields, 8 options per field, and names made of `a-z`, `0-9` and `_`. The [playground](https://unbait.xyz/playground) has an editor, so you can work out the words there before you write any code.
 
 ![The playground](guide/images/playground.png)
 
@@ -276,7 +276,7 @@ No key and no account. CORS is open, so it works from a browser.
 | `POST` | `/api/mcp` | The MCP server |
 
 ```bash
-curl https://www.unbait.xyz/api/decide \
+curl https://unbait.xyz/api/decide \
   -H "Content-Type: application/json" \
   -d '{
     "input": "I was charged twice, please refund one of them.",
@@ -323,7 +323,7 @@ AI agents can use Unbait as a tool through the [Model Context Protocol](https://
 In Claude Code:
 
 ```bash
-claude mcp add --transport http unbait https://www.unbait.xyz/api/mcp
+claude mcp add --transport http unbait https://unbait.xyz/api/mcp
 ```
 
 In a client that uses a JSON config:
@@ -331,7 +331,7 @@ In a client that uses a JSON config:
 ```json
 {
   "mcpServers": {
-    "unbait": { "type": "http", "url": "https://www.unbait.xyz/api/mcp" }
+    "unbait": { "type": "http", "url": "https://unbait.xyz/api/mcp" }
   }
 }
 ```
@@ -407,7 +407,7 @@ Anywhere else, serve the HTML and JavaScript files as static files and run the h
 <h2 id="unbait-token">$UNBAIT</h2>
 
 > [!IMPORTANT]
-> **$UNBAIT is not live, and there is no contract address.** It is planned for Robinhood Chain. When there is an address, it will be posted on [unbait.xyz](https://www.unbait.xyz) and by [@unbaithq](https://x.com/unbaithq). Treat any other address as fake.
+> **$UNBAIT is not live, and there is no contract address.** It is planned for Robinhood Chain. When there is an address, it will be posted on [unbait.xyz](https://unbait.xyz) and by [@unbaithq](https://x.com/unbaithq). Treat any other address as fake.
 
 You do not need a token to use anything in this repository.
 

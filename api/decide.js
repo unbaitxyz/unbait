@@ -28,14 +28,14 @@ function usage() {
     engine: VERSION,
     note: 'Free and public. Runs the rule-based engine, not the trained model. Nothing is stored.',
     method: 'POST',
-    url: 'https://www.unbait.xyz/api/decide',
+    url: 'https://unbait.xyz/api/decide',
     body: {
       input: 'I was charged twice for my November invoice, please refund one of them.',
       template: 'support',
       threshold: 0.8,
     },
     templates: Object.keys(engine.PRESETS),
-    docs: 'https://www.unbait.xyz/docs',
+    docs: 'https://unbait.xyz/docs',
   };
 }
 

@@ -3,7 +3,7 @@
   "version": "1.5.0",
   "private": true,
   "description": "Reads a message, fills in the fields you ask for, and scores every answer.",
-  "homepage": "https://www.unbait.xyz",
+  "homepage": "https://unbait.xyz",
   "license": "MIT",
   "author": "Unbait",
   "main": "pg-core.js",

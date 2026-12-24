@@ -8,7 +8,7 @@
  *   scam_check              is this message a crypto scam or spam? (same check as the website)
  *   decide                  run a Unbait template on a message: typed values, confidence, route
  *
- * Add it to an MCP client as a remote server: https://www.unbait.xyz/api/mcp
+ * Add it to an MCP client as a remote server: https://unbait.xyz/api/mcp
  */
 'use strict';
 
@@ -151,8 +151,8 @@ module.exports = async function handler(req, res) {
     // no server-to-client stream: this server only answers POSTs
     res.setHeader('Allow', 'POST');
     return send(res, 405, {
-      name: 'Unbait MCP server', transport: 'streamable-http (stateless, JSON responses)', url: 'https://www.unbait.xyz/api/mcp',
-      tools: TOOLS.map((t) => t.name), docs: 'https://www.unbait.xyz/docs',
+      name: 'Unbait MCP server', transport: 'streamable-http (stateless, JSON responses)', url: 'https://unbait.xyz/api/mcp',
+      tools: TOOLS.map((t) => t.name), docs: 'https://unbait.xyz/docs',
       note: 'Add this URL to your MCP client as a remote server. Send JSON-RPC with POST.',
     });
   }

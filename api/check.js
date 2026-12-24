@@ -16,7 +16,7 @@ module.exports = async function handler(req, res) {
   cors(res);
   if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
   if (req.method === 'GET') {
-    return send(res, 200, { name: 'Unbait scam check', usage: 'POST { "message": "..." }', verdicts: ['scam', 'unsure', 'spam', 'ok'], docs: 'https://www.unbait.xyz/docs' });
+    return send(res, 200, { name: 'Unbait scam check', usage: 'POST { "message": "..." }', verdicts: ['scam', 'unsure', 'spam', 'ok'], docs: 'https://unbait.xyz/docs' });
   }
   if (req.method !== 'POST') return fail(res, 405, 'method_not_allowed', 'Use POST');
   let body;

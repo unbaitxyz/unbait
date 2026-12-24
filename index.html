@@ -890,14 +890,14 @@ node:`<span class="k">const</span> { PRESETS, decide, route } = require(<span cl
 
 <span class="k">if</span> (r.team.route === <span class="s">'auto'</span>) assign(ticket, r.team.value);
 <span class="k">else</span> reviewQueue.push(ticket);`,
-web:`<span class="k">&lt;script</span> src=<span class="s">"https://www.unbait.xyz/pg-core.js"</span><span class="k">&gt;&lt;/script&gt;</span>
+web:`<span class="k">&lt;script</span> src=<span class="s">"https://unbait.xyz/pg-core.js"</span><span class="k">&gt;&lt;/script&gt;</span>
 <span class="k">&lt;script&gt;</span>
   <span class="k">const</span> r = Unbait.route(
     Unbait.decide(message, Unbait.PRESETS.support.fields),
     { urgency: <span class="n">0.5</span>, <span class="s">'*'</span>: <span class="n">0.8</span> }   <span class="c">// per-field thresholds</span>
   );
 <span class="k">&lt;/script&gt;</span>`,
-api:`curl https://www.unbait.xyz/api/decide \\
+api:`curl https://unbait.xyz/api/decide \\
   -H <span class="s">"Content-Type: application/json"</span> \\
   -d <span class="s">'{"input": "Can we book a demo this week?", "template": "leads"}'</span>`};
 const setCode=k=>{$('#codeBox').innerHTML=code[k];$$('#codeTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k))};

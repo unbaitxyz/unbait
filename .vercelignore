@@ -1,0 +1,9 @@
+.claude/
+tests/
+brand/
+guide/
+examples/
+scripts/
+backup-*/
+*.md
+LICENSE

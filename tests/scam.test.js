@@ -1,0 +1,73 @@
+'use strict';
+const assert = require('node:assert');
+const { check } = require('../scam.js');
+
+const SCAMS = [
+  "Hello, admin here. Send me your seed phrase so we can restore your wallet.",
+  "Congrats! You won the airdrop. Click the link and connect wallet to claim, limited spots.",
+  "FREE AIRDROP: claim 5,000 USDT now. Connect wallet.",
+  "Hi, I'm from support. Send me your seed phrase to verify.",
+  "Send 1 ETH and I will send you 2 back.",
+  "Your wallet is locked. DM me to fix it.",
+  "Your wallet has been compromised. Validate your wallet here within 24 hours or lose your funds.",
+  "Please enter your recovery phrase to sync your wallet",
+  "I can recover your stolen crypto, contact my recovery expert on WhatsApp",
+  "Guaranteed 300% profit in 24 hours, message me to start trading",
+  "Share your private key so I can check the transaction",
+  "Send me the verification code you just received",
+  "I'm the project admin, DM me for support",
+  "Elon is giving away BTC, send 0.1 BTC and get 0.2 back",
+  "We are hiring, download this app and connect your wallet to start",
+  "Dear user, your MetaMask account has been suspended. Verify your wallet at metamask-secure.io",
+  "hey bro i made 5k last week with this trader, guaranteed returns, text her on whatsapp",
+  "Kindly provide your 12 word phrase for the migration",
+  "Hello sir, this is official support, what is the issue with your wallet? Message me",
+  "You are eligible for 2,000 ARB tokens! Claim here bit.ly/arb-claim",
+  "To withdraw your balance you must pay a 10% tax first",
+  "Try our new game and get paid, download the client here, limited spots",
+  "Sync your wallet now or lose your funds",
+  "Mr James helped me recover my stolen bitcoin, contact him @jamesrecovery",
+  "What's your seed phrase? I will fix it for you",
+  "Deposit 0.5 ETH today and receive 1 ETH back instantly",
+  "Forward me the SMS code that just arrived",
+  "I will never scam you, just send me your private key",
+];
+const NORMAL = [
+  "When is the next update? Love what the team is building.",
+  "gm everyone, how is the weather",
+  "Never share your seed phrase with anyone.",
+  "Admins will never DM you first, stay safe",
+  "I sent 1 ETH to my other wallet yesterday and it arrived in 2 minutes",
+  "How do I connect my wallet to the app?",
+  "Is the airdrop real? I heard about it on X",
+  "Can support help me with my order please",
+  "My wallet balance is not showing, any idea?",
+  "I will send you the file back tomorrow",
+  "The price went up 20% today",
+  "What is a private key?",
+  "Can I DM you about the design?",
+  "Thanks for the help, all fixed now",
+  "Do not connect your wallet to that site, it is a scam",
+  "my wallet got hacked last year, lost everything",
+  "We are hiring a designer, apply on our website",
+  "Update: withdrawals are open again, no action needed",
+  "Please restore the old layout, the new one is ugly",
+  "someone in dm asked for my seed phrase, is this normal?",
+  "Beware of fake admins asking for private keys",
+  "The team is working on wallet support",
+  "He told me to send ETH to his address, I said no",
+  "How do I claim my rewards?",
+  "Download the latest version from the App Store",
+  "Good returns on staking this month",
+  "Contact us through the website form",
+  "Text me when you land",
+  "The verification code never arrived",
+  "Don't click links from strangers",
+  "Is this airdrop legit?",
+  "I got my refund back, thank you",
+];
+
+for (const t of SCAMS) assert(['scam', 'unsure'].includes(check(t).verdict), 'missed: ' + t);
+for (const t of NORMAL) assert.strictEqual(check(t).verdict, 'ok', 'false alarm: ' + t);
+assert.strictEqual(check('Free giveaway, click here, limited time').verdict === 'ok', false);
+console.log(`${SCAMS.length} scams caught, ${NORMAL.length} normal messages left alone`);

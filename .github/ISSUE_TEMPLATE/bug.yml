@@ -1,0 +1,21 @@
+name: Bug
+description: Something on the site, the API or the MCP server does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: The steps, or the request you sent.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser or Node version

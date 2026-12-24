@@ -449,6 +449,13 @@
   nav .mid a,nav .menu-btn,nav .mid.menu.open{background:#fb581c;color:var(--ink)}
   nav .mid a:hover,nav .mid a:focus-visible,nav .menu-btn:hover{background:var(--ink);color:#fff}
   nav .mid.menu.open a{border-bottom-color:rgba(0,0,0,.25)}
+  /* the wave runs straight into the orange section */
+  #product{padding-top:0}
+  #desk{margin:0 -44px;border:0;background-image:linear-gradient(#fb581c,rgba(251,88,28,0) 150px),radial-gradient(rgba(0,0,0,.33) 1px,transparent 1.3px);background-size:auto,6px 6px}
+  #desk .dither{-webkit-mask-image:linear-gradient(transparent 10px,#000 190px);mask-image:linear-gradient(transparent 10px,#000 190px)}
+  @media (max-width:900px){#desk{margin:0 -16px}}
+  @media (min-width:701px) and (max-width:900px){#desk{--bench-left:4%}}
+  .hero{margin-bottom:-1px}
 </style>
 </head>
 <body>
@@ -486,7 +493,7 @@
   </div>
 </header>
 
-<div class="divider" style="background:var(--paper)"><span>⌐ ¬</span><span>⌐ ¬</span></div>
+
 
 <main class="amber">
   <section class="sec" id="product">
@@ -515,7 +522,7 @@
         <div class="body"><span id="clkD"></span><br><span id="clkT"></span></div>
       </div>
 
-      <div class="win bench" data-drag style="left:31%;top:250px;z-index:4">
+      <div class="win bench" data-drag style="left:var(--bench-left,31%);top:250px;z-index:4">
         <div class="bar"><span>2026 · Unbait</span><span>_ □ ×</span></div>
         <div class="body" style="display:flex;gap:10px;align-items:center;border-bottom:1.5px solid var(--ink)">
           <canvas id="noiseTile" width="56" height="56" style="width:64px;height:64px;image-rendering:pixelated;border:1.5px solid var(--ink)"></canvas>
@@ -792,8 +799,9 @@ const side=enc('unbait.decide(input, schema) returns typed values with a confide
     vec3 col=paper;
     float a=ridge(p.x,0.)-p.y,b=ridge(p.x,1.)-p.y,c=ridge(p.x,2.)-p.y;
     col=mix(col,peach,dots(p,9.,.5,a/150.));
-    col=mix(col,orange,dots(p,9.,.5,b/105.));
-    col=mix(col,ink,dots(p,9.,.5,min(c/190.,.62)));
+    float base=1.-smoothstep(10.,120.,p.y); /* solid orange at the foot, so it runs into the next section */
+    col=mix(col,orange,dots(p,9.,.5,max(b/105.,base*1.1)));
+    col=mix(col,ink,dots(p,9.,.5,min(c/190.,.62)*smoothstep(15.,150.,p.y)));
     gl_FragColor=vec4(col,1.);}`;
   const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);

@@ -5,7 +5,7 @@
  * a typed value, a confidence score between 0 and 1, and the words that led to
  * it. A threshold then routes each field to "auto" or "review".
  *
- * This is the same code that runs the playground on https://www.unbait.xyz.
+ * This is the same code that runs the playground on https://unbait.xyz.
  * It is a prototype that shows how Unbait Decide behaves. It is not the model.
  *
  * Negated keywords ("I do not want a refund") do not count as evidence, and

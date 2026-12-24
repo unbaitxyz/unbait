@@ -268,7 +268,7 @@
       <h2>API v0: free and public</h2>
       <p>You can call Unbait from your own code today. API v0 runs the same rule-based engine as the playground, so results match the playground exactly. It is free, needs no key, and nothing you send is stored or logged. It is not the trained model: everything else on this page describes the planned hosted API.</p>
       <div class="code"><div class="hd"><span class="fname">shell</span><button class="copy">Copy</button></div>
-<pre class="on">curl https://www.unbait.xyz/api/decide \
+<pre class="on">curl https://unbait.xyz/api/decide \
   -H <span class="s">"Content-Type: application/json"</span> \
   -d <span class="s">'{"input": "I was charged twice, please refund one of them.", "template": "support"}'</span></pre></div>
       <div class="code"><div class="hd"><span class="fname">response</span><button class="copy">Copy</button></div>
@@ -308,7 +308,7 @@
 
       <h3 id="api-code">From your code</h3>
       <div class="code"><div class="hd"><button class="t on" data-l="apijs">JavaScript</button><button class="t" data-l="apipy">Python</button><button class="copy">Copy</button></div>
-<pre class="on" data-l="apijs"><span class="k">const</span> res = <span class="k">await</span> fetch(<span class="s">"https://www.unbait.xyz/api/decide"</span>, {
+<pre class="on" data-l="apijs"><span class="k">const</span> res = <span class="k">await</span> fetch(<span class="s">"https://unbait.xyz/api/decide"</span>, {
   method: <span class="s">"POST"</span>,
   headers: { <span class="s">"Content-Type"</span>: <span class="s">"application/json"</span> },
   body: JSON.stringify({
@@ -323,7 +323,7 @@
 <span class="k">else</span> reviewQueue.push(ticket);</pre>
 <pre data-l="apipy"><span class="k">import</span> requests
 
-res = requests.post(<span class="s">"https://www.unbait.xyz/api/decide"</span>, json={
+res = requests.post(<span class="s">"https://unbait.xyz/api/decide"</span>, json={
     <span class="s">"template"</span>: <span class="s">"support"</span>,
     <span class="s">"input"</span>: ticket_body,
     <span class="s">"threshold"</span>: {<span class="s">"urgency"</span>: <span class="n">0.5</span>, <span class="s">"*"</span>: <span class="n">0.8</span>},
@@ -343,15 +343,15 @@ data = res.json()
       <h2>MCP server: Unbait for AI agents</h2>
       <p>Unbait is also a remote <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">MCP</a> server, so an AI agent can call it as a tool: check a message for scams before acting on it, or label a message with typed values and a confidence score and send it to a human when the confidence is low. Free, no key, nothing stored. It runs the same engine as API v0.</p>
       <div class="code"><div class="hd"><span class="fname">server url</span><button class="copy">Copy</button></div>
-<pre class="on">https://www.unbait.xyz/api/mcp</pre></div>
+<pre class="on">https://unbait.xyz/api/mcp</pre></div>
       <p>Add it to any MCP client that supports remote servers (Streamable HTTP). In Claude Code:</p>
       <div class="code"><div class="hd"><span class="fname">shell</span><button class="copy">Copy</button></div>
-<pre class="on">claude mcp add --transport http unbait https://www.unbait.xyz/api/mcp</pre></div>
+<pre class="on">claude mcp add --transport http unbait https://unbait.xyz/api/mcp</pre></div>
       <p>Or in a client that uses a JSON config:</p>
       <div class="code"><div class="hd"><span class="fname">mcp.json</span><button class="copy">Copy</button></div>
 <pre class="on">{
   <span class="s">"mcpServers"</span>: {
-    <span class="s">"unbait"</span>: { <span class="s">"type"</span>: <span class="s">"http"</span>, <span class="s">"url"</span>: <span class="s">"https://www.unbait.xyz/api/mcp"</span> }
+    <span class="s">"unbait"</span>: { <span class="s">"type"</span>: <span class="s">"http"</span>, <span class="s">"url"</span>: <span class="s">"https://unbait.xyz/api/mcp"</span> }
   }
 }</pre></div>
       <table class="tbl">
@@ -361,7 +361,7 @@ data = res.json()
       </table>
       <p>Raw JSON-RPC works too, for a quick test:</p>
       <div class="code"><div class="hd"><span class="fname">shell</span><button class="copy">Copy</button></div>
-<pre class="on">curl https://www.unbait.xyz/api/mcp \
+<pre class="on">curl https://unbait.xyz/api/mcp \
   -H <span class="s">"Content-Type: application/json"</span> -H <span class="s">"Accept: application/json, text/event-stream"</span> \
   -d<span class="s">'{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"scam_check","arguments":{"message":"Send me your seed phrase to claim the airdrop"}}}'</span></pre></div>
       <p>The server is stateless: every POST gets a JSON answer and there is no session. The engine is rule-based, so a message that passes <code>scam_check</code> can still be a scam.</p>

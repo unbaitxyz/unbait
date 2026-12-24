@@ -1,6 +1,6 @@
 # API reference
 
-Base URL: `https://www.unbait.xyz`. Locally, `npm start` serves the same API at `http://localhost:3000`.
+Base URL: `https://unbait.xyz`. Locally, `npm start` serves the same API at `http://localhost:3000`.
 
 No key is needed. Send and receive JSON. A `GET` to `/api/decide` or `/api/check` returns a short usage note.
 
@@ -22,7 +22,7 @@ For a batch, the reply has `count`, `fully_auto`, `need_review` and a `results` 
 With your own fields:
 
 ```bash
-curl https://www.unbait.xyz/api/decide \
+curl https://unbait.xyz/api/decide \
   -H "Content-Type: application/json" \
   -d '{
     "input": "The parcel arrived but the lamp is damaged.",
@@ -48,7 +48,7 @@ If something is wrong, `details` lists every problem at once.
 ## POST /api/check
 
 ```bash
-curl https://www.unbait.xyz/api/check \
+curl https://unbait.xyz/api/check \
   -H "Content-Type: application/json" \
   -d '{"message": "Send me your seed phrase"}'
 ```

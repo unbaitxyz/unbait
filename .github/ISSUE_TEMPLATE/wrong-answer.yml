@@ -1,0 +1,35 @@
+name: Wrong answer
+description: A message was decided wrongly, or a scam was missed
+labels: [wrong-answer]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove names, emails, wallet addresses and anything else that is private before you paste a message.
+  - type: textarea
+    id: message
+    attributes:
+      label: Message
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Scam Check, support template, payments template, moderation template, leads template, My own fields]
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: What it said
+      placeholder: "is_refund_request: true, 0.84"
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What it should say
+      placeholder: "is_refund_request: false"
+    validations:
+      required: true

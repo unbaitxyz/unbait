@@ -407,9 +407,11 @@ Anywhere else, serve the HTML and JavaScript files as static files and run the h
 <h2 id="unbait-token">$UNBAIT</h2>
 
 > [!IMPORTANT]
-> **$UNBAIT is not live, and there is no contract address.** It is planned for [Ink](https://x.com/inkonchain). When there is an address, it will be posted on [unbait.xyz](https://unbait.xyz) and by [@unbaithq](https://x.com/unbaithq). Treat any other address as fake.
+> **$UNBAIT is live on [Ink](https://x.com/inkonchain).** The only official contract address is `0xf5aAE4b69A62b834ac3aA3CEa831625b0e4f37B8`. It is also on [unbait.xyz](https://unbait.xyz) and [@unbaithq](https://x.com/unbaithq). Treat any other address as fake.
 
-You do not need a token to use anything in this repository.
+[Hookit](https://www.hookit.fun/token/0xf5aAE4b69A62b834ac3aA3CEa831625b0e4f37B8) · [Explorer](https://explorer.inkonchain.com/token/0xf5aAE4b69A62b834ac3aA3CEa831625b0e4f37B8)
+
+Every trade has a 3% fee, and 2.6% of the trade goes to the creator. You do not need a token to use anything in this repository.
 
 ## Security, contributions and license
 

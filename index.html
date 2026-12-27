@@ -681,7 +681,7 @@
       <div class="col rv"><span class="label">01</span><h4>Runs in your browser</h4><p>The playground decides on your device. Nothing you type is sent to a server.</p></div>
       <div class="col rv"><span class="label">02</span><h4>Explained</h4><p>Every answer shows the words that produced it, so you can see why it was given.</p></div>
       <div class="col rv"><span class="label">03</span><h4>Nothing stored</h4><p>The API answers and forgets. It has no database, and your messages are not logged.</p></div>
-      <div class="col rv"><span class="label">04</span><h4>$UNBAIT is not live yet</h4><p>There is no contract address today. When there is one, it will be posted on this site and on <a href="https://x.com/unbaithq" target="_blank" rel="noopener">@unbaithq</a>. Treat any other address as fake.</p></div>
+      <div class="col rv"><span class="label">04</span><h4>$UNBAIT is not live yet</h4><p>It is planned for <a href="https://x.com/inkonchain" target="_blank" rel="noopener">Ink</a>. There is no contract address today. When there is one, it will be posted on this site and on <a href="https://x.com/unbaithq" target="_blank" rel="noopener">@unbaithq</a>. Treat any other address as fake.</p></div>
     </div>
 
     <div class="crn"><span class="c1"></span><span class="c2"></span>
@@ -923,7 +923,7 @@ const faq=[['What is Unbait?','Unbait builds decision models: you describe the f
 ['How is this different from asking an LLM for JSON?','You get a typed value and a confidence score for every field, plus the words that produced it. That lets you automate the sure answers and send the rest to review, instead of trusting every answer equally.'],
 ['Can it be wrong?','Yes. It matches keywords, so it can miss context or sarcasm. That is what the confidence score and the review route are for.'],
 ['Does anything I type leave my browser?','No. The playground decides on your device. A share link carries the message inside the link itself, and that part never reaches a server.'],
-['Is there an Unbait token?','Not yet. The ticker will be $UNBAIT, planned for Ink. There is no contract address today, so any coin using this name now is not ours. The official address will be posted on this site and on <a href="https://x.com/unbaithq" target="_blank" rel="noopener">@unbaithq</a>. You do not need the token to use the playground, Scam Check or the API.']];
+['Is there an Unbait token?','Not yet. The ticker will be $UNBAIT, planned for <a href="https://x.com/inkonchain" target="_blank" rel="noopener">Ink</a>. There is no contract address today, so any coin using this name now is not ours. The official address will be posted on this site and on <a href="https://x.com/unbaithq" target="_blank" rel="noopener">@unbaithq</a>. You do not need the token to use the playground, Scam Check or the API.']];
 $('#faqList').innerHTML=faq.map((f,i)=>`<details ${i?'':'open'}><summary>${f[0]}<span class="ic">⌄</span></summary><p>${f[1]}</p></details>`).join('');
 $$('#faqList details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('#faqList details').forEach(o=>o!==d&&(o.open=false))}));
 
